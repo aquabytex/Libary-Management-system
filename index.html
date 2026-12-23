@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Screen lock -->
+  <section id="login">
+    <form id="loginForm" class="card">
+      <h1>Library desk</h1>
+      <label>Username <input name="user" required autocomplete="username"></label>
+      <label>Password <input name="pass" type="password" required></label>
+      <p id="loginError" class="error" role="alert"></p>
+      <button>Unlock</button>
+      <small>Default: admin / admin123</small>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <aside>
+      <h2>Library desk</h2>
+      <nav>
+        <button data-view="dashboard">Dashboard</button>
+        <button data-view="books">Books</button>
+        <button data-view="members">Members</button>
+        <button data-view="loans">Issue and return</button>
+      </nav>
+      <div class="tools">
+        <button id="themeBtn">Light / dark mode</button>
+        <button id="sampleBtn">Add sample records</button>
+        <button id="exportBtn">Export backup</button>
+        <button id="importBtn">Import backup</button>
+        <input id="importFile" type="file" accept=".json" hidden>
+        <button id="logoutBtn">Lock screen</button>
+      </div>
+    </aside>
+
+    <main>
+      <header>
+        <h1 id="title"></h1>
+        <button id="addBtn"></button>
+      </header>
+      <div id="stats"></div>
+      <div id="chart"></div>
+      <div id="filters">
+        <input id="search" type="search" placeholder="Search" aria-label="Search">
+        <select id="filter" aria-label="Filter"></select>
+        <button id="csvBtn" class="plain">Download CSV</button>
+      </div>
+      <div class="table-wrap"><table id="table"></table></div>
+    </main>
+  </div>
+
+  <!-- One modal shared by all forms -->
+  <dialog id="modal">
+    <form id="modalForm" novalidate>
+      <h2 id="modalTitle"></h2>
+      <div id="fields"></div>
+      <p id="formError" class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="cancelBtn" class="plain">Cancel</button>
+        <button>Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
